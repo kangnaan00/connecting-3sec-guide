@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>26_11_착한구두 어그</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, 'Apple SD Gothic Neo', sans-serif; background: #f5f5f5; color: #222; }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 28px 16px 80px; }
+  h1 { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+  .sub { font-size: 13px; color: #999; margin-bottom: 20px; }
+
+  .tabbar { display: flex; gap: 6px; margin-bottom: 16px; }
+  .tab { padding: 7px 18px; border-radius: 20px; font-size: 13px; font-weight: 700; cursor: pointer; border: none; background: rgba(0,0,0,.08); color: #666; font-family: inherit; transition: .15s; }
+  .tab.active { background: #111; color: #fff; }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* 서울 테이블 */
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+  thead tr { background: #111; color: #fff; }
+  th { padding: 12px 16px; font-size: 12px; font-weight: 600; text-align: left; white-space: nowrap; }
+  th:last-child { text-align: right; }
+  td { padding: 12px 16px; font-size: 14px; border-top: 1px solid #f0f0f0; vertical-align: middle; }
+  td:last-child { text-align: right; }
+  tr:hover td { background: #fafafa; }
+  td a { color: #0066cc; text-decoration: none; font-weight: 600; }
+  td a:hover { text-decoration: underline; }
+  .id-link { color: #222; font-weight: 700; text-decoration: none; }
+  .id-link:hover { text-decoration: underline; }
+  .num { font-variant-numeric: tabular-nums; }
+  tfoot td { font-size: 12px; color: #888; padding: 10px 16px; background: #fafafa; border-top: 1px solid #eee; }
+
+  /* 도시 카드 */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+  .card { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,.08); text-decoration: none; color: #222; display: block; transition: transform .15s; }
+  .card:hover { transform: translateY(-2px); }
+  .card-label { font-size: 11px; font-weight: 700; color: #999; letter-spacing: .05em; margin-bottom: 8px; }
+  .card-title { font-size: 15px; font-weight: 800; margin-bottom: 4px; }
+  .card-desc { font-size: 12px; color: #888; }
+  .arrow { margin-top: 14px; font-size: 18px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>26_11 착한구두 어그</h1>
+  <p class="sub">2026년 11월 · 도시별 캠페인</p>
+
+  <div class="tabbar">
+    <button class="tab active" onclick="show('seoul', this)">서울</button>
+    <button class="tab" onclick="show('daegu', this)">대구</button>
+    <button class="tab" onclick="show('dongtan', this)">동탄</button>
+  </div>
+
+  <!-- 서울 -->
+  <div class="panel active" id="panel-seoul">
+    <table>
+      <thead>
+        <tr>
+          <th>계정</th>
+          <th>단가</th>
+          <th>예상 cpv</th>
+          <th>예상조회수</th>
+          <th>예상 저장공유단가</th>
+          <th>촬영</th>
+          <th>업로드</th>
+          <th>결과조회수</th>
+          <th>링크</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a class="id-link" href="https://www.instagram.com/thu__ravel/reels/" target="_blank">@thu__ravel</a></td>
+          <td class="num">600,000</td>
+          <td class="num">4.72</td>
+          <td class="num">12.7만</td>
+          <td class="num">189.7</td>
+          <td>11/14</td>
+          <td>11/25</td>
+          <td class="num">10.7만</td>
+          <td><a href="https://www.instagram.com/reel/DgKgysERezS/" target="_blank">보기</a></td>
+        </tr>
+        <tr>
+          <td><a class="id-link" href="https://www.instagram.com/themukeou/reels/" target="_blank">@themukeou</a></td>
+          <td class="num">600,000</td>
+          <td class="num">8.05</td>
+          <td class="num">7.5만</td>
+          <td class="num">37.6</td>
+          <td>11/16</td>
+          <td>11/23</td>
+          <td class="num">13.5만</td>
+          <td><a href="https://www.instagram.com/reel/DgEa30vzv6O/" target="_blank">보기</a></td>
+        </tr>
+        <tr>
+          <td><a class="id-link" href="https://www.instagram.com/anotherdoor_travel/reels/" target="_blank">@anotherdoor_travel</a></td>
+          <td class="num">350,000</td>
+          <td class="num">3.27</td>
+          <td class="num">10.7만</td>
+          <td class="num">232.8</td>
+          <td>11/16</td>
+          <td>11/23</td>
+          <td class="num">9.1만</td>
+          <td><a href="https://www.instagram.com/reel/DgL7IkNh684/" target="_blank">보기</a></td>
+        </tr>
+        <tr>
+          <td><a class="id-link" href="https://www.instagram.com/rorocouple_trip/reels/" target="_blank">@rorocouple_trip</a></td>
+          <td class="num">400,000</td>
+          <td class="num">5.97</td>
+          <td class="num">6.7만</td>
+          <td class="num">148.6</td>
+          <td>11/17</td>
+          <td>11/24</td>
+          <td class="num">22.6만</td>
+          <td><a href="https://www.instagram.com/reel/DgKGrERSTLt/" target="_blank">보기</a></td>
+        </tr>
+        <tr>
+          <td><a class="id-link" href="https://www.instagram.com/hid_zip/reels/" target="_blank">@hid_zip</a></td>
+          <td class="num">750,000</td>
+          <td class="num">4.97</td>
+          <td class="num">15.1만</td>
+          <td class="num">47.6</td>
+          <td>11/18</td>
+          <td>11/25</td>
+          <td class="num">16.8만</td>
+          <td><a href="https://www.instagram.com/reel/DgEy_KKOXR3/" target="_blank">보기</a></td>
+        </tr>
+        <tr>
+          <td><a class="id-link" href="https://www.instagram.com/popup_dangni/reels/" target="_blank">@popup_dangni</a></td>
+          <td class="num">550,000</td>
+          <td class="num">8.59</td>
+          <td class="num">6.4만</td>
+          <td class="num">298</td>
+          <td>11/18</td>
+          <td>11/25</td>
+          <td class="num">29.6만</td>
+          <td><a href="https://www.instagram.com/reel/DgKD7B7KbtB/" target="_blank">보기</a></td>
+        </tr>
+        <tr>
+          <td><a class="id-link" href="https://www.instagram.com/ha.liday/reels/" target="_blank">@ha.liday</a></td>
+          <td class="num">400,000</td>
+          <td class="num">1.21</td>
+          <td class="num">33.1만</td>
+          <td class="num">84.2</td>
+          <td>11/20</td>
+          <td>11/24</td>
+          <td class="num">18.2만</td>
+          <td><a href="https://www.instagram.com/reel/DgHztIuiwFo/" target="_blank">보기</a></td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr><td colspan="8">총 7명 · 합계 3,650,000원 · 전원 입금완료</td><td></td></tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <!-- 대구 -->
+  <div class="panel" id="panel-daegu">
+    <div class="grid">
+      <a class="card" href="https://kangnaan00.github.io/shrro8c/" target="_blank">
+        <div class="card-label">대구 동성로 / 클로이</div>
+        <div class="card-title">착한구두겨울 대구</div>
+        <div class="card-desc">6명 · CPV 현황 · 250만원</div>
+        <div class="arrow">→</div>
+      </a>
+    </div>
+  </div>
+
+  <!-- 동탄 -->
+  <div class="panel" id="panel-dongtan">
+    <div class="grid">
+      <a class="card" href="https://kangnaan00.github.io/k3iq077b/" target="_blank">
+        <div class="card-label">동탄</div>
+        <div class="card-title">착한구두 동탄</div>
+        <div class="card-desc">6명 · 282만원 견적</div>
+        <div class="arrow">→</div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+function show(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
