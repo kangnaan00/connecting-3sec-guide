@@ -15,7 +15,7 @@
     padding-inline: max(20px, env(safe-area-inset-left,0px)) max(20px, env(safe-area-inset-right,0px));
     padding-block: 40px 64px;
   }
-  .wrap { max-width: 1300px; margin-inline: auto; }
+  .wrap { max-width: 1400px; margin-inline: auto; }
   .brand { font-family: 'Noto Sans KR', sans-serif; font-size: clamp(40px,12vw,72px); font-weight: 700; letter-spacing: -0.02em; color: var(--c); line-height: 1; display: block; margin-bottom: 6px; }
   .tagline { font-size: 14px; font-weight: 600; color: #111; margin-bottom: 28px; }
 
@@ -39,21 +39,22 @@
 
   .section-title { font-size: 13px; font-weight: 700; letter-spacing: 0.10em; text-transform: uppercase; color: #111; margin-bottom: 10px; }
   .tbl-wrap { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; min-width: 900px; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; min-width: 1000px; }
   thead tr { border-bottom: 2px solid #111; }
   th { padding: 9px 10px; font-size: 12px; letter-spacing: 0.07em; text-transform: uppercase; color: #111; font-weight: 700; text-align: right; white-space: nowrap; }
-  th:nth-child(-n+3) { text-align: left; }
+  th.left { text-align: left; }
   td { padding: 11px 10px; border-bottom: 1px solid #e8e8e8; font-size: 14px; text-align: right; color: #111; vertical-align: middle; white-space: nowrap; }
-  td:nth-child(-n+3) { text-align: left; }
+  td.left { text-align: left; }
   td.id-cell { font-weight: 700; white-space: normal; }
   .badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 3px; background: var(--c); color: #fff; margin-left: 4px; vertical-align: middle; }
+  .status { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 3px; background: #f0f4ff; color: var(--c); white-space: nowrap; }
+  .jijeom { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 3px; background: #f5f5f5; color: #555; white-space: nowrap; }
   .u-link { color: #888; text-decoration: none; font-size: 12px; font-weight: 500; }
   .u-link:hover { color: var(--c); }
-  .upload-link { color: var(--c); text-decoration: none; font-size: 12px; font-weight: 700; }
-  .upload-link:hover { text-decoration: underline; }
   .na { color: #bbb; font-size: 12px; }
   tfoot td { padding: 13px 10px; border-top: 2px solid #111; border-bottom: none; font-size: 16px; font-weight: 700; text-align: right; color: #111; }
-  tfoot td:nth-child(-n+3) { text-align: left; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+  tfoot td.left { text-align: left; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+  tr.group-head td { background: #f9f9f9; font-size: 12px; font-weight: 700; color: #555; letter-spacing: 0.08em; padding: 7px 10px; border-bottom: 1px solid #e0e0e0; text-align: left; }
 </style>
 </head>
 <body>
@@ -63,11 +64,173 @@
   <p class="tagline">26년 12월 인플루언서 캠페인 현황</p>
 
   <div class="city-tabs">
-    <button class="city-tab active" data-city="gwangju">광주</button>
+    <button class="city-tab active" data-city="seoul">서울</button>
+    <button class="city-tab" data-city="gwangju">광주</button>
+  </div>
+
+  <!-- 서울 -->
+  <div class="section visible" id="city-seoul">
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-label">총비용</div>
+        <div class="stat-num hi">575<span class="stat-unit">만원</span></div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">인원</div>
+        <div class="stat-num">11<span class="stat-unit">명</span></div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">평균 예상CPV</div>
+        <div class="stat-num">5.0<span class="stat-unit">원</span></div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">평균 예상조회수</div>
+        <div class="stat-num">213<span class="stat-unit">K</span></div>
+      </div>
+    </div>
+
+    <p class="section-title">인플루언서 리스트</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="left" style="width:32px">#</th>
+            <th class="left" style="width:150px">아이디</th>
+            <th class="left" style="width:70px">링크</th>
+            <th class="left" style="width:70px">지점</th>
+            <th class="left" style="width:120px">진행상태</th>
+            <th>단가</th>
+            <th>예상CPV</th>
+            <th>예상조회수</th>
+            <th>예상공유저장단가</th>
+            <th>촬영날짜</th>
+            <th>업로드날짜</th>
+            <th class="left" style="width:110px">업로드링크</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="group-head"><td colspan="12">성수</td></tr>
+          <tr>
+            <td class="left">1</td>
+            <td class="id-cell left">juy.note</td>
+            <td class="left"><a class="u-link" href="https://www.instagram.com/juy.note/reels/" target="_blank">인스타 →</a></td>
+            <td class="left"><span class="jijeom">성수</span></td>
+            <td class="left"><span class="status">가이드라인전송완료</span></td>
+            <td>400,000</td><td>5.74</td><td>69,685</td><td>54</td><td>12.4</td><td>12.9</td>
+            <td class="left na">—</td>
+          </tr>
+          <tr>
+            <td class="left">2</td>
+            <td class="id-cell left">j_o_o_sy</td>
+            <td class="left"><a class="u-link" href="https://www.instagram.com/j_o_o_sy/" target="_blank">인스타 →</a></td>
+            <td class="left"><span class="jijeom">성수</span></td>
+            <td class="left"><span class="status">가이드라인전송완료</span></td>
+            <td>350,000</td><td>6.89</td><td>58,019</td><td>54.9</td><td>12.7</td><td>12.10</td>
+            <td class="left na">—</td>
+          </tr>
+          <tr>
+            <td class="left">3</td>
+            <td class="id-cell left">gamsung_queen<span class="badge">선입금</span></td>
+            <td class="left"><a class="u-link" href="https://www.instagram.com/gamsung_queen/" target="_blank">인스타 →</a></td>
+            <td class="left"><span class="jijeom">성수</span></td>
+            <td class="left"><span class="status">가이드라인전송완료</span></td>
+            <td>1,000,000</td><td>6.4</td><td>156,571</td><td>607</td><td>12.10</td><td>12.15</td>
+            <td class="left na">—</td>
+          </tr>
+
+          <tr class="group-head"><td colspan="12">홍대</td></tr>
+          <tr>
+            <td class="left">4</td>
+            <td class="id-cell left">hid_zip</td>
+            <td class="left"><a class="u-link" href="https://www.instagram.com/hid_zip/reels/" target="_blank">인스타 →</a></td>
+            <td class="left"><span class="jijeom">홍대</span></td>
+            <td class="left"><span class="status">가이드라인전송완료</span></td>
+            <td>750,000</td><td>4.29</td><td>151,338</td><td>47.6</td><td>12.7</td><td>12.12</td>
+            <td class="left na">—</td>
+          </tr>
+          <tr>
+            <td class="left">5</td>
+            <td class="id-cell left">yuura_ii</td>
+            <td class="left"><a class="u-link" href="https://www.instagram.com/yuura_ii" target="_blank">인스타 →</a></td>
+            <td class="left"><span class="jijeom">홍대</span></td>
+            <td class="left"><span class="status">가이드라인전송완료</span></td>
+            <td>400,000</td><td>3.31</td><td>151,250</td><td>2,000</td><td>12.9</td><td class="na">—</td>
+            <td class="left na">—</td>
+          </tr>
+
+          <tr class="group-head"><td colspan="12">건대</td></tr>
+          <tr>
+            <td class="left">6</td>
+            <td class="id-cell left">someda._.ily</td>
+            <td class="left"><a class="u-link" href="https://www.instagram.com/someda._.ily/reels/" target="_blank">인스타 →</a></td>
+            <td class="left"><span class="jijeom">건대</span></td>
+            <td class="left"><span class="status">가이드라인전송완료</span></td>
+            <td>700,000</td><td>10</td><td>76,400</td><td>53.2</td><td>12.5</td><td>12.8</td>
+            <td class="left na">—</td>
+          </tr>
+          <tr>
+            <td class="left">7</td>
+            <td class="id-cell left">jjupteacher_k</td>
+            <td class="left"><a class="u-link" href="https://www.instagram.com/jjupteacher_k/reels/" target="_blank">인스타 →</a></td>
+            <td class="left"><span class="jijeom">건대</span></td>
+            <td class="left"><span class="status">가이드라인전송완료</span></td>
+            <td>400,000</td><td>1.62</td><td>247,091</td><td>586</td><td>12.9</td><td>12.14</td>
+            <td class="left na">—</td>
+          </tr>
+
+          <tr class="group-head"><td colspan="12">연남</td></tr>
+          <tr>
+            <td class="left">8</td>
+            <td class="id-cell left">hhh___j_y</td>
+            <td class="left"><a class="u-link" href="https://www.instagram.com/hhh___j_y/reels/" target="_blank">인스타 →</a></td>
+            <td class="left"><span class="jijeom">연남</span></td>
+            <td class="left"><span class="status">가이드라인전송완료</span></td>
+            <td>500,000</td><td class="na">—</td><td>516,200</td><td>30.5</td><td>12.4</td><td>12.8</td>
+            <td class="left na">—</td>
+          </tr>
+          <tr>
+            <td class="left">9</td>
+            <td class="id-cell left">ye._.bbiiii</td>
+            <td class="left"><a class="u-link" href="https://www.instagram.com/reel/DZemGS1ybwH/" target="_blank">인스타 →</a></td>
+            <td class="left"><span class="jijeom">연남</span></td>
+            <td class="left"><span class="status">가이드라인전송완료</span></td>
+            <td>250,000</td><td>9</td><td>27,591</td><td>9.3</td><td>12.7</td><td>12.13</td>
+            <td class="left na">—</td>
+          </tr>
+
+          <tr class="group-head"><td colspan="12">명동</td></tr>
+          <tr>
+            <td class="left">10</td>
+            <td class="id-cell left">travel_chloee</td>
+            <td class="left"><a class="u-link" href="https://www.instagram.com/travel_chloee/reels/" target="_blank">인스타 →</a></td>
+            <td class="left"><span class="jijeom">명동</span></td>
+            <td class="left"><span class="status">가이드라인전송완료</span></td>
+            <td>400,000</td><td>1.53</td><td>325,848</td><td>86.8</td><td>12.5</td><td>12.10</td>
+            <td class="left na">—</td>
+          </tr>
+          <tr>
+            <td class="left">11</td>
+            <td class="id-cell left">themukeou</td>
+            <td class="left"><a class="u-link" href="https://www.instagram.com/themukeou/reels/" target="_blank">인스타 →</a></td>
+            <td class="left"><span class="jijeom">명동</span></td>
+            <td class="left"><span class="status">가이드라인전송완료</span></td>
+            <td>600,000</td><td>1.1</td><td>565,250</td><td>37.6</td><td>12.9</td><td>12.15</td>
+            <td class="left na">—</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td class="left" colspan="5">total · 11명</td>
+            <td>5,750,000</td>
+            <td colspan="6"></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
   </div>
 
   <!-- 광주 -->
-  <div class="section visible" id="city-gwangju">
+  <div class="section" id="city-gwangju">
     <div class="stats-grid">
       <div class="stat-box">
         <div class="stat-label">총비용</div>
@@ -92,95 +255,72 @@
       <table>
         <thead>
           <tr>
-            <th style="text-align:right;width:32px">#</th>
-            <th style="width:160px">아이디</th>
-            <th style="width:80px">링크</th>
+            <th class="left" style="width:32px">#</th>
+            <th class="left" style="width:160px">아이디</th>
+            <th class="left" style="width:70px">링크</th>
+            <th class="left" style="width:140px">진행상태</th>
             <th>단가</th>
             <th>예상CPV</th>
             <th>예상조회수</th>
             <th>예상공유저장단가</th>
             <th>촬영날짜</th>
             <th>업로드날짜</th>
-            <th style="text-align:left;width:120px">업로드링크</th>
+            <th class="left" style="width:110px">업로드링크</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>1</td>
-            <td class="id-cell">ssu.blog_</td>
-            <td><a class="u-link" href="https://www.instagram.com/ssu.blog_/reels/" target="_blank">인스타 →</a></td>
-            <td>300,000</td>
-            <td>12</td>
-            <td>25,008</td>
-            <td>2,320</td>
-            <td>12.4</td>
-            <td>12.9</td>
-            <td class="na" style="text-align:left">—</td>
+            <td class="left">1</td>
+            <td class="id-cell left">ssu.blog_</td>
+            <td class="left"><a class="u-link" href="https://www.instagram.com/ssu.blog_/reels/" target="_blank">인스타 →</a></td>
+            <td class="left"><span class="status">가이드전달완료</span></td>
+            <td>300,000</td><td>12</td><td>25,008</td><td>2,320</td><td>12.4</td><td>12.9</td>
+            <td class="left na">—</td>
           </tr>
           <tr>
-            <td>2</td>
-            <td class="id-cell">jollypong_o.o</td>
-            <td><a class="u-link" href="https://www.instagram.com/jollypong_o.o" target="_blank">인스타 →</a></td>
-            <td>250,000</td>
-            <td>8.8</td>
-            <td>39,737</td>
-            <td>1,049</td>
-            <td>12.4</td>
-            <td>12.8</td>
-            <td class="na" style="text-align:left">—</td>
+            <td class="left">2</td>
+            <td class="id-cell left">jollypong_o.o</td>
+            <td class="left"><a class="u-link" href="https://www.instagram.com/jollypong_o.o" target="_blank">인스타 →</a></td>
+            <td class="left"><span class="status">가이드전달완료</span></td>
+            <td>250,000</td><td>8.8</td><td>39,737</td><td>1,049</td><td>12.4</td><td>12.8</td>
+            <td class="left na">—</td>
           </tr>
           <tr>
-            <td>3</td>
-            <td class="id-cell">adele_1017<span class="badge">선입금</span></td>
-            <td><a class="u-link" href="https://www.instagram.com/adele_1017/reels/" target="_blank">인스타 →</a></td>
-            <td>350,000</td>
-            <td>4.9</td>
-            <td>71,462</td>
-            <td>521</td>
-            <td>12.5</td>
-            <td>12.8</td>
-            <td class="na" style="text-align:left">—</td>
+            <td class="left">3</td>
+            <td class="id-cell left">adele_1017<span class="badge">선입금</span></td>
+            <td class="left"><a class="u-link" href="https://www.instagram.com/adele_1017/reels/" target="_blank">인스타 →</a></td>
+            <td class="left"><span class="status">가이드전달완료</span></td>
+            <td>350,000</td><td>4.9</td><td>71,462</td><td>521</td><td>12.5</td><td>12.8</td>
+            <td class="left na">—</td>
           </tr>
           <tr>
-            <td>4</td>
-            <td class="id-cell">gyun_foodstory<span class="badge">선입금</span></td>
-            <td><a class="u-link" href="https://www.instagram.com/gyun_foodstory/" target="_blank">인스타 →</a></td>
-            <td>250,000</td>
-            <td>10</td>
-            <td>22,857</td>
-            <td>802</td>
-            <td>12.7</td>
-            <td>12.5</td>
-            <td class="na" style="text-align:left">—</td>
+            <td class="left">4</td>
+            <td class="id-cell left">gyun_foodstory<span class="badge">선입금</span></td>
+            <td class="left"><a class="u-link" href="https://www.instagram.com/gyun_foodstory/" target="_blank">인스타 →</a></td>
+            <td class="left"><span class="status">가이드전달완료</span></td>
+            <td>250,000</td><td>10</td><td>22,857</td><td>802</td><td>12.7</td><td>12.5</td>
+            <td class="left na">—</td>
           </tr>
           <tr>
-            <td>5</td>
-            <td class="id-cell">minggeurae<span class="badge">선입금</span></td>
-            <td><a class="u-link" href="https://www.instagram.com/minggeurae/reels/" target="_blank">인스타 →</a></td>
-            <td>400,000</td>
-            <td>8.32</td>
-            <td>48,083</td>
-            <td>408</td>
-            <td>12.9</td>
-            <td>12.17</td>
-            <td class="na" style="text-align:left">—</td>
+            <td class="left">5</td>
+            <td class="id-cell left">minggeurae<span class="badge">선입금</span></td>
+            <td class="left"><a class="u-link" href="https://www.instagram.com/minggeurae/reels/" target="_blank">인스타 →</a></td>
+            <td class="left"><span class="status">가이드전달완료</span></td>
+            <td>400,000</td><td>8.32</td><td>48,083</td><td>408</td><td>12.9</td><td>12.17</td>
+            <td class="left na">—</td>
           </tr>
           <tr>
-            <td>6</td>
-            <td class="id-cell">ruyuan_food</td>
-            <td><a class="u-link" href="https://www.instagram.com/ruyuan_food/reels/" target="_blank">인스타 →</a></td>
-            <td>500,000</td>
-            <td>2.7</td>
-            <td>226,400</td>
-            <td>1,387</td>
-            <td>12.12</td>
-            <td>12.13</td>
-            <td class="na" style="text-align:left">—</td>
+            <td class="left">6</td>
+            <td class="id-cell left">ruyuan_food</td>
+            <td class="left"><a class="u-link" href="https://www.instagram.com/ruyuan_food/reels/" target="_blank">인스타 →</a></td>
+            <td class="left"><span class="status">가이드전달완료</span></td>
+            <td>500,000</td><td>2.7</td><td>226,400</td><td>1,387</td><td>12.12</td><td>12.13</td>
+            <td class="left na">—</td>
           </tr>
         </tbody>
         <tfoot>
           <tr>
-            <td colspan="3">total · 6명</td>
+            <td class="left" colspan="4">total · 6명</td>
             <td>2,050,000</td>
             <td colspan="6"></td>
           </tr>
