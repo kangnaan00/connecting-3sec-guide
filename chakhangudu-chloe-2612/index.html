@@ -2,11 +2,203 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>26_12 착한구두 클로이</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+KR:wght@400;600;700&display=swap">
 <style>
-  body { margin: 0; background: #111; display: flex; align-items: center; justify-content: center; height: 100vh; font-family: 'Apple SD Gothic Neo', system-ui, sans-serif; color: rgba(255,255,255,0.4); font-size: 15px; }
+  :root { --c: #2C5FCC; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #fff; color: #111;
+    font-family: 'Noto Sans KR', system-ui, sans-serif;
+    font-size: 15px;
+    padding-inline: max(20px, env(safe-area-inset-left,0px)) max(20px, env(safe-area-inset-right,0px));
+    padding-block: 40px 64px;
+  }
+  .wrap { max-width: 1300px; margin-inline: auto; }
+  .brand { font-family: 'Noto Sans KR', sans-serif; font-size: clamp(40px,12vw,72px); font-weight: 700; letter-spacing: -0.02em; color: var(--c); line-height: 1; display: block; margin-bottom: 6px; }
+  .tagline { font-size: 14px; font-weight: 600; color: #111; margin-bottom: 28px; }
+
+  .city-tabs { display: flex; gap: 6px; margin-bottom: 28px; }
+  .city-tab {
+    padding: 7px 18px; border-radius: 20px; font-size: 13px; font-weight: 700;
+    cursor: pointer; border: 2px solid #111; background: #fff; color: #111;
+    font-family: inherit; transition: background .15s, color .15s;
+  }
+  .city-tab.active { background: #111; color: #fff; }
+  .section { display: none; }
+  .section.visible { display: block; }
+
+  .stats-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; margin-bottom: 32px; }
+  @media(min-width:480px){ .stats-grid { grid-template-columns: repeat(4,1fr); } }
+  .stat-box { border: 2px solid #111; border-radius: 6px; padding: 14px 14px 12px; }
+  .stat-label { font-size: 12px; font-weight: 600; color: #111; margin-bottom: 6px; }
+  .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: clamp(26px,6vw,34px); letter-spacing: 0.02em; color: #111; line-height: 1; }
+  .stat-num.hi { color: var(--c); }
+  .stat-unit { font-family: 'Noto Sans KR', sans-serif; font-size: 13px; font-weight: 600; margin-left: 2px; }
+
+  .section-title { font-size: 13px; font-weight: 700; letter-spacing: 0.10em; text-transform: uppercase; color: #111; margin-bottom: 10px; }
+  .tbl-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; min-width: 900px; }
+  thead tr { border-bottom: 2px solid #111; }
+  th { padding: 9px 10px; font-size: 12px; letter-spacing: 0.07em; text-transform: uppercase; color: #111; font-weight: 700; text-align: right; white-space: nowrap; }
+  th:nth-child(-n+3) { text-align: left; }
+  td { padding: 11px 10px; border-bottom: 1px solid #e8e8e8; font-size: 14px; text-align: right; color: #111; vertical-align: middle; white-space: nowrap; }
+  td:nth-child(-n+3) { text-align: left; }
+  td.id-cell { font-weight: 700; white-space: normal; }
+  .badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 3px; background: var(--c); color: #fff; margin-left: 4px; vertical-align: middle; }
+  .u-link { color: #888; text-decoration: none; font-size: 12px; font-weight: 500; }
+  .u-link:hover { color: var(--c); }
+  .upload-link { color: var(--c); text-decoration: none; font-size: 12px; font-weight: 700; }
+  .upload-link:hover { text-decoration: underline; }
+  .na { color: #bbb; font-size: 12px; }
+  tfoot td { padding: 13px 10px; border-top: 2px solid #111; border-bottom: none; font-size: 16px; font-weight: 700; text-align: right; color: #111; }
+  tfoot td:nth-child(-n+3) { text-align: left; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
 </style>
 </head>
-<body>준비중</body>
+<body>
+<div class="wrap">
+
+  <span class="brand">착한구두 클로이</span>
+  <p class="tagline">26년 12월 인플루언서 캠페인 현황</p>
+
+  <div class="city-tabs">
+    <button class="city-tab active" data-city="gwangju">광주</button>
+  </div>
+
+  <!-- 광주 -->
+  <div class="section visible" id="city-gwangju">
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-label">총비용</div>
+        <div class="stat-num hi">205<span class="stat-unit">만원</span></div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">인원</div>
+        <div class="stat-num">6<span class="stat-unit">명</span></div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">평균 예상CPV</div>
+        <div class="stat-num">7.8<span class="stat-unit">원</span></div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">평균 예상조회수</div>
+        <div class="stat-num">72.3<span class="stat-unit">K</span></div>
+      </div>
+    </div>
+
+    <p class="section-title">인플루언서 리스트</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="text-align:right;width:32px">#</th>
+            <th style="width:160px">아이디</th>
+            <th style="width:80px">링크</th>
+            <th>단가</th>
+            <th>예상CPV</th>
+            <th>예상조회수</th>
+            <th>예상공유저장단가</th>
+            <th>촬영날짜</th>
+            <th>업로드날짜</th>
+            <th style="text-align:left;width:120px">업로드링크</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td class="id-cell">ssu.blog_</td>
+            <td><a class="u-link" href="https://www.instagram.com/ssu.blog_/reels/" target="_blank">인스타 →</a></td>
+            <td>300,000</td>
+            <td>12</td>
+            <td>25,008</td>
+            <td>2,320</td>
+            <td>12.4</td>
+            <td>12.9</td>
+            <td class="na" style="text-align:left">—</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td class="id-cell">jollypong_o.o</td>
+            <td><a class="u-link" href="https://www.instagram.com/jollypong_o.o" target="_blank">인스타 →</a></td>
+            <td>250,000</td>
+            <td>8.8</td>
+            <td>39,737</td>
+            <td>1,049</td>
+            <td>12.4</td>
+            <td>12.8</td>
+            <td class="na" style="text-align:left">—</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td class="id-cell">adele_1017<span class="badge">선입금</span></td>
+            <td><a class="u-link" href="https://www.instagram.com/adele_1017/reels/" target="_blank">인스타 →</a></td>
+            <td>350,000</td>
+            <td>4.9</td>
+            <td>71,462</td>
+            <td>521</td>
+            <td>12.5</td>
+            <td>12.8</td>
+            <td class="na" style="text-align:left">—</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td class="id-cell">gyun_foodstory<span class="badge">선입금</span></td>
+            <td><a class="u-link" href="https://www.instagram.com/gyun_foodstory/" target="_blank">인스타 →</a></td>
+            <td>250,000</td>
+            <td>10</td>
+            <td>22,857</td>
+            <td>802</td>
+            <td>12.7</td>
+            <td>12.5</td>
+            <td class="na" style="text-align:left">—</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td class="id-cell">minggeurae<span class="badge">선입금</span></td>
+            <td><a class="u-link" href="https://www.instagram.com/minggeurae/reels/" target="_blank">인스타 →</a></td>
+            <td>400,000</td>
+            <td>8.32</td>
+            <td>48,083</td>
+            <td>408</td>
+            <td>12.9</td>
+            <td>12.17</td>
+            <td class="na" style="text-align:left">—</td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td class="id-cell">ruyuan_food</td>
+            <td><a class="u-link" href="https://www.instagram.com/ruyuan_food/reels/" target="_blank">인스타 →</a></td>
+            <td>500,000</td>
+            <td>2.7</td>
+            <td>226,400</td>
+            <td>1,387</td>
+            <td>12.12</td>
+            <td>12.13</td>
+            <td class="na" style="text-align:left">—</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="3">total · 6명</td>
+            <td>2,050,000</td>
+            <td colspan="6"></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+
+</div>
+<script>
+  document.querySelectorAll('.city-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.city-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('visible'));
+      tab.classList.add('active');
+      document.getElementById('city-' + tab.dataset.city).classList.add('visible');
+    });
+  });
+</script>
+</body>
 </html>
