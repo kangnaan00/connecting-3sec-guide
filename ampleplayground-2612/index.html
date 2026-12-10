@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>26_12 앰플레이그라운드</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+KR:wght@400;600;700&display=swap">
+<style>
+  :root { --c: #1a1a1a; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #fff; color: #111;
+    font-family: 'Noto Sans KR', system-ui, sans-serif;
+    font-size: 15px;
+    padding-inline: max(20px, env(safe-area-inset-left,0px)) max(20px, env(safe-area-inset-right,0px));
+    padding-block: 40px 64px;
+  }
+  .wrap { max-width: 1400px; margin-inline: auto; }
+  .brand { font-family: 'Noto Sans KR', sans-serif; font-size: clamp(40px,12vw,72px); font-weight: 700; letter-spacing: -0.02em; color: var(--c); line-height: 1; display: block; margin-bottom: 6px; }
+  .tagline { font-size: 14px; font-weight: 600; color: #111; margin-bottom: 28px; }
+
+  .stats-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; margin-bottom: 32px; }
+  @media(min-width:480px){ .stats-grid { grid-template-columns: repeat(4,1fr); } }
+  .stat-box { border: 2px solid #111; border-radius: 6px; padding: 14px 14px 12px; }
+  .stat-label { font-size: 12px; font-weight: 600; color: #111; margin-bottom: 6px; }
+  .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: clamp(26px,6vw,34px); letter-spacing: 0.02em; color: #111; line-height: 1; }
+  .stat-num.hi { color: var(--c); }
+  .stat-unit { font-family: 'Noto Sans KR', sans-serif; font-size: 13px; font-weight: 600; margin-left: 2px; }
+
+  .section-title { font-size: 13px; font-weight: 700; letter-spacing: 0.10em; text-transform: uppercase; color: #111; margin-bottom: 10px; }
+  .tbl-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; min-width: 1000px; }
+  thead tr { border-bottom: 2px solid #111; }
+  th { padding: 9px 10px; font-size: 12px; letter-spacing: 0.07em; text-transform: uppercase; color: #111; font-weight: 700; text-align: right; white-space: nowrap; }
+  th.left { text-align: left; }
+  td { padding: 11px 10px; border-bottom: 1px solid #e8e8e8; font-size: 14px; text-align: right; color: #111; vertical-align: middle; white-space: nowrap; }
+  td.left { text-align: left; }
+  td.id-cell { font-weight: 700; white-space: normal; }
+  .badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 3px; background: var(--c); color: #fff; margin-left: 4px; vertical-align: middle; }
+  .status { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 3px; background: #f5f5f5; color: #555; white-space: nowrap; }
+  .jijeom { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 3px; background: #f5f5f5; color: #555; white-space: nowrap; }
+  .u-link { color: #888; text-decoration: none; font-size: 12px; font-weight: 500; }
+  .u-link:hover { color: var(--c); }
+  .na { color: #bbb; font-size: 12px; }
+  tfoot td { padding: 13px 10px; border-top: 2px solid #111; border-bottom: none; font-size: 16px; font-weight: 700; text-align: right; color: #111; }
+  tfoot td.left { text-align: left; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+  tr.group-head td { background: #f9f9f9; font-size: 12px; font-weight: 700; color: #555; letter-spacing: 0.08em; padding: 7px 10px; border-bottom: 1px solid #e0e0e0; text-align: left; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <span class="brand">앰플레이그라운드</span>
+  <p class="tagline">26년 12월 인플루언서 캠페인 현황</p>
+
+  <div class="stats-grid">
+    <div class="stat-box">
+      <div class="stat-label">총비용</div>
+      <div class="stat-num hi">—<span class="stat-unit">만원</span></div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-label">인원</div>
+      <div class="stat-num">—<span class="stat-unit">명</span></div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-label">평균 예상CPV</div>
+      <div class="stat-num">—<span class="stat-unit">원</span></div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-label">평균 예상조회수</div>
+      <div class="stat-num">—<span class="stat-unit">K</span></div>
+    </div>
+  </div>
+
+  <p class="section-title">인플루언서 리스트</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th class="left" style="width:32px">#</th>
+          <th class="left" style="width:150px">아이디</th>
+          <th class="left" style="width:70px">링크</th>
+          <th class="left" style="width:70px">지점</th>
+          <th class="left" style="width:120px">진행상태</th>
+          <th>단가</th>
+          <th>예상CPV</th>
+          <th>예상조회수</th>
+          <th>예상공유저장단가</th>
+          <th>촬영날짜</th>
+          <th>업로드날짜</th>
+          <th class="left" style="width:110px">업로드링크</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td colspan="12" style="text-align:center; color:#bbb; padding:40px;">데이터를 입력해 주세요</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td class="left" colspan="5">total · 0명</td>
+          <td>—</td>
+          <td colspan="6"></td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+</div>
+</body>
+</html>
