@@ -6,7 +6,7 @@
 <title>26_12 앰플레이그라운드</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+KR:wght@400;600;700&display=swap">
 <style>
-  :root { --c: #1a1a1a; }
+  :root { --c: #3A7D44; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     background: #fff; color: #111;
@@ -19,6 +19,16 @@
   .brand { font-family: 'Noto Sans KR', sans-serif; font-size: clamp(40px,12vw,72px); font-weight: 700; letter-spacing: -0.02em; color: var(--c); line-height: 1; display: block; margin-bottom: 6px; }
   .tagline { font-size: 14px; font-weight: 600; color: #111; margin-bottom: 28px; }
 
+  .city-tabs { display: flex; gap: 6px; margin-bottom: 28px; flex-wrap: wrap; }
+  .city-tab {
+    padding: 7px 18px; border-radius: 20px; font-size: 13px; font-weight: 700;
+    cursor: pointer; border: 2px solid #111; background: #fff; color: #111;
+    font-family: inherit; transition: background .15s, color .15s;
+  }
+  .city-tab.active { background: #111; color: #fff; }
+  .section { display: none; }
+  .section.visible { display: block; }
+
   .stats-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; margin-bottom: 32px; }
   @media(min-width:480px){ .stats-grid { grid-template-columns: repeat(4,1fr); } }
   .stat-box { border: 2px solid #111; border-radius: 6px; padding: 14px 14px 12px; }
@@ -29,7 +39,7 @@
 
   .section-title { font-size: 13px; font-weight: 700; letter-spacing: 0.10em; text-transform: uppercase; color: #111; margin-bottom: 10px; }
   .tbl-wrap { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; min-width: 1000px; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; min-width: 1050px; }
   thead tr { border-bottom: 2px solid #111; }
   th { padding: 9px 10px; font-size: 12px; letter-spacing: 0.07em; text-transform: uppercase; color: #111; font-weight: 700; text-align: right; white-space: nowrap; }
   th.left { text-align: left; }
@@ -37,14 +47,18 @@
   td.left { text-align: left; }
   td.id-cell { font-weight: 700; white-space: normal; }
   .badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 3px; background: var(--c); color: #fff; margin-left: 4px; vertical-align: middle; }
-  .status { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 3px; background: #f5f5f5; color: #555; white-space: nowrap; }
-  .jijeom { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 3px; background: #f5f5f5; color: #555; white-space: nowrap; }
-  .u-link { color: #888; text-decoration: none; font-size: 12px; font-weight: 500; }
+  .s-done   { display:inline-block; font-size:11px; font-weight:600; padding:2px 7px; border-radius:3px; background:#e8f5e9; color:#2e7d32; white-space:nowrap; }
+  .s-shot   { display:inline-block; font-size:11px; font-weight:600; padding:2px 7px; border-radius:3px; background:#fff3e0; color:#e65100; white-space:nowrap; }
+  .s-guide  { display:inline-block; font-size:11px; font-weight:600; padding:2px 7px; border-radius:3px; background:#e3f2fd; color:#1565c0; white-space:nowrap; }
+  .s-neg    { display:inline-block; font-size:11px; font-weight:600; padding:2px 7px; border-radius:3px; background:#fce4ec; color:#c62828; white-space:nowrap; }
+  .s-cfm    { display:inline-block; font-size:11px; font-weight:600; padding:2px 7px; border-radius:3px; background:#f3e5f5; color:#6a1b9a; white-space:nowrap; }
+  .s-none   { display:inline-block; font-size:11px; font-weight:600; padding:2px 7px; border-radius:3px; background:#f5f5f5; color:#757575; white-space:nowrap; }
+  .jijeom { display:inline-block; font-size:11px; font-weight:700; padding:2px 7px; border-radius:3px; background:#f5f5f5; color:#555; white-space:nowrap; }
+  .u-link { color:#888; text-decoration:none; font-size:12px; font-weight:500; }
   .u-link:hover { color: var(--c); }
-  .na { color: #bbb; font-size: 12px; }
-  tfoot td { padding: 13px 10px; border-top: 2px solid #111; border-bottom: none; font-size: 16px; font-weight: 700; text-align: right; color: #111; }
-  tfoot td.left { text-align: left; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
-  tr.group-head td { background: #f9f9f9; font-size: 12px; font-weight: 700; color: #555; letter-spacing: 0.08em; padding: 7px 10px; border-bottom: 1px solid #e0e0e0; text-align: left; }
+  .na { color:#bbb; font-size:12px; }
+  tfoot td { padding:13px 10px; border-top:2px solid #111; border-bottom:none; font-size:16px; font-weight:700; text-align:right; color:#111; }
+  tfoot td.left { text-align:left; font-size:13px; letter-spacing:.04em; text-transform:uppercase; }
 </style>
 </head>
 <body>
@@ -53,59 +67,160 @@
   <span class="brand">앰플레이그라운드</span>
   <p class="tagline">26년 12월 인플루언서 캠페인 현황</p>
 
-  <div class="stats-grid">
-    <div class="stat-box">
-      <div class="stat-label">총비용</div>
-      <div class="stat-num hi">—<span class="stat-unit">만원</span></div>
-    </div>
-    <div class="stat-box">
-      <div class="stat-label">인원</div>
-      <div class="stat-num">—<span class="stat-unit">명</span></div>
-    </div>
-    <div class="stat-box">
-      <div class="stat-label">평균 예상CPV</div>
-      <div class="stat-num">—<span class="stat-unit">원</span></div>
-    </div>
-    <div class="stat-box">
-      <div class="stat-label">평균 예상조회수</div>
-      <div class="stat-num">—<span class="stat-unit">K</span></div>
-    </div>
+  <div class="city-tabs">
+    <button class="city-tab active" data-city="seongsu">서울 성수</button>
   </div>
 
-  <p class="section-title">인플루언서 리스트</p>
-  <div class="tbl-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th class="left" style="width:32px">#</th>
-          <th class="left" style="width:150px">아이디</th>
-          <th class="left" style="width:70px">링크</th>
-          <th class="left" style="width:70px">지점</th>
-          <th class="left" style="width:120px">진행상태</th>
-          <th>단가</th>
-          <th>예상CPV</th>
-          <th>예상조회수</th>
-          <th>예상공유저장단가</th>
-          <th>촬영날짜</th>
-          <th>업로드날짜</th>
-          <th class="left" style="width:110px">업로드링크</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td colspan="12" style="text-align:center; color:#bbb; padding:40px;">데이터를 입력해 주세요</td>
-        </tr>
-      </tbody>
-      <tfoot>
-        <tr>
-          <td class="left" colspan="5">total · 0명</td>
-          <td>—</td>
-          <td colspan="6"></td>
-        </tr>
-      </tfoot>
-    </table>
+  <!-- 서울 성수 -->
+  <div class="section visible" id="city-seongsu">
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-label">총비용</div>
+        <div class="stat-num hi">601<span class="stat-unit">만원</span></div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">인원</div>
+        <div class="stat-num">11<span class="stat-unit">명</span></div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">평균 예상CPV</div>
+        <div class="stat-num">4.6<span class="stat-unit">원</span></div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">평균 예상조회수</div>
+        <div class="stat-num">217<span class="stat-unit">K</span></div>
+      </div>
+    </div>
+
+    <p class="section-title">인플루언서 리스트</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="left" style="width:32px">#</th>
+            <th class="left" style="width:160px">아이디</th>
+            <th class="left" style="width:70px">링크</th>
+            <th class="left" style="width:130px">진행상태</th>
+            <th>단가</th>
+            <th>예상CPV</th>
+            <th>예상조회수</th>
+            <th>예상공유저장단가</th>
+            <th>촬영날짜</th>
+            <th>업로드날짜</th>
+            <th class="left" style="width:110px">업로드링크</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="left">1</td>
+            <td class="id-cell left">someda._.ily</td>
+            <td class="left"><a class="u-link" href="https://www.instagram.com/someda._.ily/reels/" target="_blank">인스타 →</a></td>
+            <td class="left"><span class="s-done">업로드완료</span></td>
+            <td>800,000</td><td>10.0</td><td>76,400</td><td>53.2</td><td>12.2</td><td>12.5</td>
+            <td class="left"><a class="u-link" href="https://www.instagram.com/reel/DgcRHD6TTZF/" target="_blank">릴스 →</a></td>
+          </tr>
+          <tr>
+            <td class="left">2</td>
+            <td class="id-cell left">juy.note</td>
+            <td class="left"><a class="u-link" href="https://www.instagram.com/juy.note/reels/" target="_blank">인스타 →</a></td>
+            <td class="left"><span class="s-done">업로드완료</span></td>
+            <td>400,000</td><td>5.74</td><td>69,685</td><td>54.0</td><td>12.2</td><td>12.5</td>
+            <td class="left"><a class="u-link" href="https://www.instagram.com/reel/DgpDc6-TtSC/" target="_blank">릴스 →</a></td>
+          </tr>
+          <tr>
+            <td class="left">3</td>
+            <td class="id-cell left">99_juback</td>
+            <td class="left"><a class="u-link" href="https://www.instagram.com/99_juback/reels/" target="_blank">인스타 →</a></td>
+            <td class="left"><span class="s-cfm">컨펌중</span></td>
+            <td>350,000</td><td>2.1</td><td>167,250</td><td>143.8</td><td>12.4</td><td>12.7</td>
+            <td class="left na">—</td>
+          </tr>
+          <tr>
+            <td class="left">4</td>
+            <td class="id-cell left">thu__ravel</td>
+            <td class="left"><a class="u-link" href="https://www.instagram.com/thu__ravel/reels/" target="_blank">인스타 →</a></td>
+            <td class="left"><span class="s-shot">촬영완료</span></td>
+            <td>650,000</td><td>0.61</td><td>982,799</td><td>189.7</td><td>12.5</td><td>12.10</td>
+            <td class="left na">—</td>
+          </tr>
+          <tr>
+            <td class="left">5</td>
+            <td class="id-cell left">travel_chloee</td>
+            <td class="left"><a class="u-link" href="https://www.instagram.com/travel_chloee/reels/" target="_blank">인스타 →</a></td>
+            <td class="left"><span class="s-done">업로드완료</span></td>
+            <td>500,000</td><td>1.53</td><td>325,848</td><td>86.8</td><td>12.5</td><td>12.9</td>
+            <td class="left"><a class="u-link" href="https://www.instagram.com/reel/Dgrouy7TOHs/" target="_blank">릴스 →</a></td>
+          </tr>
+          <tr>
+            <td class="left">6</td>
+            <td class="id-cell left">j_o_o_sy</td>
+            <td class="left"><a class="u-link" href="https://www.instagram.com/j_o_o_sy/" target="_blank">인스타 →</a></td>
+            <td class="left"><span class="s-done">업로드완료</span></td>
+            <td>350,000</td><td>6.89</td><td>58,019</td><td>54.9</td><td>12.7</td><td>12.9</td>
+            <td class="left"><a class="u-link" href="https://www.instagram.com/reel/Dgt-QOZhpf-/" target="_blank">릴스 →</a></td>
+          </tr>
+          <tr>
+            <td class="left">7</td>
+            <td class="id-cell left">gamsung_queen</td>
+            <td class="left"><a class="u-link" href="https://www.instagram.com/gamsung_queen/" target="_blank">인스타 →</a></td>
+            <td class="left"><span class="s-guide">가이드라인전송완료</span></td>
+            <td>1,000,000</td><td>6.4</td><td>156,571</td><td>607.0</td><td>12.10</td><td>12.12</td>
+            <td class="left na">—</td>
+          </tr>
+          <tr>
+            <td class="left">8</td>
+            <td class="id-cell left">muket_trip</td>
+            <td class="left"><a class="u-link" href="https://www.instagram.com/muket_trip/reels/" target="_blank">인스타 →</a></td>
+            <td class="left"><span class="s-guide">가이드전달완료</span></td>
+            <td>780,000</td><td>7.1</td><td>110,389</td><td>1,210</td><td>12.12</td><td>12.14</td>
+            <td class="left na">—</td>
+          </tr>
+          <tr>
+            <td class="left">9</td>
+            <td class="id-cell left">foodie_log_</td>
+            <td class="left"><a class="u-link" href="https://www.instagram.com/foodie_log_/reels/" target="_blank">인스타 →</a></td>
+            <td class="left"><span class="s-guide">가이드전달완료</span></td>
+            <td>650,000</td><td>4.4</td><td>151,067</td><td>1,091</td><td>12.12</td><td>12.15</td>
+            <td class="left na">—</td>
+          </tr>
+          <tr>
+            <td class="left">10</td>
+            <td class="id-cell left">kkeong_25</td>
+            <td class="left"><a class="u-link" href="https://www.instagram.com/kkeong_25/reels/" target="_blank">인스타 →</a></td>
+            <td class="left"><span class="s-none">—</span></td>
+            <td>180,000</td><td>0.81</td><td>222,307</td><td>231.0</td><td class="na">—</td><td class="na">—</td>
+            <td class="left na">—</td>
+          </tr>
+          <tr>
+            <td class="left">11</td>
+            <td class="id-cell left">anotherdoor_travel</td>
+            <td class="left"><a class="u-link" href="https://www.instagram.com/anotherdoor_travel/reels/" target="_blank">인스타 →</a></td>
+            <td class="left"><span class="s-neg">협상중</span></td>
+            <td>350,000</td><td>5.0</td><td>70,000</td><td>1,017</td><td>12.12</td><td>12.15</td>
+            <td class="left na">—</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td class="left" colspan="4">total · 11명</td>
+            <td>6,010,000</td>
+            <td colspan="6"></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
   </div>
 
 </div>
+<script>
+  document.querySelectorAll('.city-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.city-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('visible'));
+      tab.classList.add('active');
+      document.getElementById('city-' + tab.dataset.city).classList.add('visible');
+    });
+  });
+</script>
 </body>
 </html>
